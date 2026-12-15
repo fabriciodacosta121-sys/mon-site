@@ -1,0 +1,66 @@
+:root {
+  --fond: #eef1f0;
+  --texte: #17212b;
+  --discret: #5b6772;
+  --accent: #0b5fff;
+  --carte: #ffffff;
+  --ligne: #d5dbd9;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  background: var(--fond);
+  color: var(--texte);
+  line-height: 1.5;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 5vw;
+  border-bottom: 1px solid var(--ligne);
+}
+.logo { font-weight: 800; font-size: 1.3rem; color: var(--texte); text-decoration: none; }
+.contact { color: var(--accent); font-weight: 600; text-decoration: none; }
+.contact:hover { text-decoration: underline; }
+
+.hero { padding: 64px 5vw 36px; max-width: 900px; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3.6rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; }
+.hero p { margin-top: 16px; max-width: 55ch; color: var(--discret); font-size: 1.1rem; }
+
+.catalogue { padding: 0 5vw 64px; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.filters button {
+  font: inherit; cursor: pointer;
+  padding: 8px 16px; border-radius: 999px;
+  border: 1px solid var(--ligne); background: transparent; color: var(--texte);
+}
+.filters button[aria-pressed="true"] { background: var(--texte); color: #fff; border-color: var(--texte); }
+.filters button:focus-visible, .commande:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+
+.produit {
+  background: var(--carte);
+  border: 1px solid var(--ligne);
+  border-radius: 10px;
+  padding: 22px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.marque { font-size: 0.9rem; color: var(--discret); font-weight: 600; }
+.produit h2 { font-size: 1.3rem; font-weight: 800; }
+.specs { list-style: none; padding: 0; color: var(--discret); font-size: 0.95rem; }
+.etat { font-size: 0.85rem; font-weight: 600; color: #0a6b3a; }
+.prix { margin-top: auto; font-size: 1.5rem; font-weight: 800; }
+.commande {
+  display: inline-block; text-align: center; text-decoration: none;
+  background: var(--accent); color: #fff; font-weight: 600;
+  padding: 11px 16px; border-radius: 6px;
+}
+.commande:hover { background: #0847c4; }
+
+footer { padding: 28px 5vw; border-top: 1px solid var(--ligne); color: var(--discret); font-size: 0.95rem; }
